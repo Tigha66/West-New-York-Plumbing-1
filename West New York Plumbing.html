@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West New York Plumbing & Heating</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(270deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(315deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(45deg, #00d2ff 0%, #3a7bd5 50%, #ffaa00 100%);
+            --dark-base: #0f0c29;
+            --dark-variant: #1a174d;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--dark-base);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, var(--dark-base) 0%, var(--dark-variant) 100%),
+                radial-gradient(circle at 10% 20%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .phone {
+            background: var(--accent-gradient);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            to { text-shadow: 0 0 20px rgba(118, 75, 162, 0.8); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+        }
+
+        .badge i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Service Overview */
+        .service-overview {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .service-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            margin-bottom: 20px;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-card ul li i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Service Areas */
+        .service-areas {
+            padding: 80px 0;
+            background: rgba(26, 23, 77, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .service-areas h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .area-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .area-item:hover {
+            transform: scale(1.05);
+        }
+
+        .area-item i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 30px;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* FAQs */
+        .faqs {
+            padding: 80px 0;
+            background: rgba(26, 23, 77, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .faqs h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 20px 20px 20px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-form h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gradient);
+            box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.3);
+        }
+
+        .submit-btn {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #00d2ff;
+        }
+
+        .map-container {
+            height: 200px;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            background: var(--accent-gradient);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+        }
+
+        /* AI Chat Assistant */
+        .chat-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chat-header {
+            padding: 15px;
+            background: var(--primary-gradient);
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chat-header h3 {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--accent-gradient);
+            padding: 10px 15px;
+            border-radius: 15px 15px 5px 20px;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 20px 15px 15px 5px;
+        }
+
+        .chat-input {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .chat-input button {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-toggle i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .chat-assistant.hidden {
+            transform: translateX(400px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-assistant {
+                width: 300px;
+                height: 450px;
+            }
+
+            .chat-input {
+                flex-direction: column;
+            }
+
+            .chat-input input {
+                width: 100%;
+            }
+
+            .chat-input button {
+                width: 100%;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .chat-assistant {
+                width: 100%;
+                right: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-bg"></div>
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <div class="header-content container">
+            <div class="logo">West New York Plumbing</div>
+            <div class="phone">(551) 303-6600</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>GREETINGS FROM THE MOST DEPENDABLE PLUMBING SERVICE</h1>
+                <p>LICENSED • BONDED • INSURED</p>
+                <p>Your Go-to Plumbing Services for West New York, NJ Residents</p>
+                <p>Friendly plumbers here to serve! Call (551) 303-6600 for quick appointments and scheduling!</p>
+                <button class="cta-button">Get Quote Now</button>
+            </div>
+        </section>
+
+        <section class="trust-badges">
+            <div class="container">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Licensed</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-handshake"></i>
+                    <span>Bonded</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Insured</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-star"></i>
+                    <span>#1 Rated</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="service-overview">
+            <div class="container">
+                <h2>Our Plumbing Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-plunger"></i>
+                        <h3>Unblock Pipes and Drains</h3>
+                        <p>Confronted with blocked drains and pipes, many West New York property owners try to address the issue on their own using plungers or chemical-based drain cleaning agents. This approach can lead to costly damage, as these chemicals can harm plumbing systems.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Damage-free and safe methods</li>
+                            <li><i class="fas fa-check"></i> Speedy and detailed work</li>
+                            <li><i class="fas fa-check"></i> Accurate and long-lasting solutions</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-toilet"></i>
+                        <h3>Toilet Clog Removal</h3>
+                        <p>Clogged toilets, often resulting from excessive toilet paper use, can be a headache, especially in homes with children who may overuse toilet paper. Instead of trying to tackle the problem on your own, it's best to call in professional plumbers.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Implement effective cleaning strategies</li>
+                            <li><i class="fas fa-check"></i> Deliver prompt emergency support</li>
+                            <li><i class="fas fa-check"></i> Recognize your predicament</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-water"></i>
+                        <h3>Drain Pipe Congestion</h3>
+                        <p>The frequent use of bathtubs, showers, sinks, and toilets in your building can result in occasional drainage issues. Using a plunger doesn't always provide a permanent solution.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Deteriorated pipe material</li>
+                            <li><i class="fas fa-check"></i> Hardened minerals</li>
+                            <li><i class="fas fa-check"></i> Kitchen fats</li>
+                            <li><i class="fas fa-check"></i> Soap film</li>
+                            <li><i class="fas fa-check"></i> Intruding tree roots</li>
+                            <li><i class="fas fa-check"></i> Hair</li>
+                            <li><i class="fas fa-check"></i> Debris</li>
+                            <li><i class="fas fa-check"></i> Food waste</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-sewer-pipe"></i>
+                        <h3>Sewer Line Restoration</h3>
+                        <p>The plumbing and sewer systems serve as essential elements for any building, whether commercial or residential, in West New York. It is crucial to address any malfunctions in these systems without delay.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Sewage Ejector Pump Installation</li>
+                            <li><i class="fas fa-check"></i> Sewer Camera Inspection</li>
+                            <li><i class="fas fa-check"></i> Water Line Installation, Repair and Replacement</li>
+                            <li><i class="fas fa-check"></i> Hydro Jetting Sewer Lines</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-fire"></i>
+                        <h3>Water Heater Services</h3>
+                        <p>If you're seeking professional assistance for West New York hot water heater installations, you've come to the right place. We're a reputable plumbing company offering outstanding services for hot water heaters in West New York.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Hot water tank installations</li>
+                            <li><i class="fas fa-check"></i> Water heater connection piping</li>
+                            <li><i class="fas fa-check"></i> Hot water tank</li>
+                            <li><i class="fas fa-check"></i> Home leak detection assistance</li>
+                            <li><i class="fas fa-check"></i> Water heater connection hoses</li>
+                            <li><i class="fas fa-check"></i> Hot water tank options</li>
+                            <li><i class="fas fa-check"></i> Hot water heater setup</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-wrench"></i>
+                        <h3>Water Line Repair</h3>
+                        <p>Continuous water flow is essential for a properly functioning property. West New York Plumbing And Heating offers 24/7 water line repair services to local residents, allowing them to quickly address broken water lines and restore their normal water flow.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Use high-quality materials for long-lasting repair solutions</li>
+                            <li><i class="fas fa-check"></i> Work diligently and with a true commitment to superior workmanship</li>
+                            <li><i class="fas fa-check"></i> Assign only skilled and knowledgeable technicians to the task</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-pipe"></i>
+                        <h3>Water Main Installation</h3>
+                        <p>Focusing on exceptional service, our plumbing company strives to provide unparalleled water main installation and replacement solutions in the West New York area.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Displaying the highest level of professionalism</li>
+                            <li><i class="fas fa-check"></i> Preserving the integrity of your yard</li>
+                            <li><i class="fas fa-check"></i> Adhering to city ordinances</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-snowflake"></i>
+                        <h3>Pipe Thawing</h3>
+                        <p>When frozen water, sewer, and septic pipes threaten your property, trust our plumbing company to handle the situation. West New York Plumbing And Heating provides West New York property owners with exceptional services to thaw frozen pipes.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Mold accumulation in wet areas of your property</li>
+                            <li><i class="fas fa-check"></i> Increased chances of pipes bursting</li>
+                            <li><i class="fas fa-check"></i> Extensive and costly plumbing repairs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="service-areas">
+            <div class="container">
+                <h2>Service Areas</h2>
+                <div class="areas-grid">
+                    <div class="area-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>West New York</h3>
+                    </div>
+                    <div class="area-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Guttenberg</h3>
+                    </div>
+                    <div class="area-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>New Durham</h3>
+                    </div>
+                    <div class="area-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Union City</h3>
+                    </div>
+                    <div class="area-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Weehawken</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <p>"West New York Plumbing saved my home from a major water leak. Their technicians arrived quickly and fixed the problem professionally. Highly recommended!"</p>
+                        <div class="testimonial-author">- John D.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Excellent service! The team was courteous, efficient, and the pricing was fair. They handled my sewer line replacement with expertise."</p>
+                        <div class="testimonial-author">- Sarah M.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"I've used their services multiple times for various plumbing issues. Always reliable and professional. The best in West New York!"</p>
+                        <div class="testimonial-author">- Michael R.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faqs">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What areas do you serve?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We serve West New York, NJ and surrounding areas including Guttenberg, New Durham, Union City, and Weehawken.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer emergency services?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide 24/7 emergency plumbing services. Call (551) 303-6600 for immediate assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Are your plumbers licensed and insured?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our plumbers are fully licensed, bonded, and insured for your peace of mind.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How quickly can you respond to an emergency?</h <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We typically arrive within an hour or less after your call for water line repair at your West New York home or business, irrespective of when you call.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer free estimates?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer free estimates for all our services. Contact us to schedule a consultation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-form">
+            <div class="container">
+                <h2>Get a Free Quote</h2>
+                <div class="form-container">
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Type</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="pipe-drain">Pipe and Drain Services</option>
+                                <option value="toilet">Toilet Clog Removal</option>
+                                <option value="drain-congestion">Drain Pipe Congestion</option>
+                                <option value="sewer">Sewer Line Restoration</option>
+                                <option value="water-heater">Water Heater Services</option>
+                                <option value="water-line">Water Line Repair</option>
+                                <option value="water-main">Water Main Installation</option>
+                                <option value="pipe-thawing">Pipe Thawing</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> (551) 303-6600</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 42 64th St, West New York, NJ 07093</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>West New York Community</h3>
+                    <p>We proudly serve the West New York community with reliable plumbing services. Our team is committed to providing exceptional service to our neighbors.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>West New York #1 Rated Plumbing Company</h3>
+                    <div class="map-container">
+                        <img src="https://placehold.co/400x200/1a174d/ffffff?text=West+New+York+Map" alt="Map of West New York area showing service coverage" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 www.westnewyorkplumber.org | All Rights Reserved | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chat-assistant hidden" id="chatAssistant">
+        <div class="chat-header" id="chatHeader">
+            <h3>Plumbing Assistant</h3>
+            <i class="fas fa-times" id="closeChat"></i>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-message">
+                <p>Hello! I'm your friendly plumbing assistant. How can I help you today? I can answer questions about our services, help you schedule an appointment, or provide information about plumbing issues.</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendButton"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Generate random stars for background
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+                
+                // Rotate chevron icon
+                const icon = question.querySelector('i');
+                icon.style.transform = faqItem.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+            });
+        });
+
+        // Chat assistant functionality
+        const chatToggle = document.getElementById('chatToggle');
+        const chatAssistant = document.getElementById('chatAssistant');
+        const closeChat = document.getElementById('closeChat');
+        const chatHeader = document.getElementById('chatHeader');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendButton');
+
+        chatToggle.addEventListener('click', () => {
+            chatAssistant.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatAssistant.classList.add('hidden');
+        });
+
+        chatHeader.addEventListener('click', (e) => {
+            if (e.target === chatHeader || e.target === chatHeader.querySelector('h3')) {
+                chatAssistant.classList.toggle('hidden');
+            }
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.textContent = message;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function generateBotResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            let response = "I'm here to help! Could you please provide more details about your plumbing needs?";
+            
+            // Enhanced logic for handling various customer questions
+            if (lowerMessage.includes('emergency') || lowerMessage.includes('urgent')) {
+                response = "We offer 24/7 emergency plumbing services! Please call our emergency hotline at (551) 303-6600 immediately for urgent issues.";
+            } 
+            else if (lowerMessage.includes('appointment') || lowerMessage.includes('schedule') || lowerMessage.includes('book')) {
+                response = "You can schedule an appointment by calling (551) 303-6600 or by filling out our online quote form. We offer flexible scheduling to accommodate your needs.";
+            } 
+            else if (lowerMessage.includes('service') || lowerMessage.includes('what do you do')) {
+                response = "We provide a wide range of plumbing services including pipe and drain unblocking, toilet clog removal, drain pipe congestion, sewer line restoration, water heater installation and repair, water line repair, water main installation, and pipe thawing services.";
+            } 
+            else if (lowerMessage.includes('cost') || lowerMessage.includes('price') || lowerMessage.includes('how much')) {
+                response = "Pricing varies depending on the specific service and the complexity of the job. We offer free estimates for all our services. You can get a personalized quote by calling (551) 303-6600 or using our online quote form.";
+            } 
+            else if (lowerMessage.includes('hours') || lowerMessage.includes('when are you open')) {
+                response = "Our office hours are Monday to Friday, 8 AM to 6 PM. However, we offer 24/7 emergency services for urgent plumbing issues.";
+            } 
+            else if (lowerMessage.includes('location') || lowerMessage.includes('where')) {
+                response = "We serve West New York, NJ and surrounding areas including Guttenberg, New Durham, Union City, and Weehawken.";
+            } 
+            else if (lowerMessage.includes('license') || lowerMessage.includes('insured') || lowerMessage.includes('bonded')) {
+                response = "Yes, we are fully licensed, bonded, and insured. All our technicians are certified professionals with years of experience.";
+            } 
+            else if (lowerMessage.includes('drain') || lowerMessage.includes('pipe') || lowerMessage.includes('clog')) {
+                response = "We specialize in drain and pipe services. We use advanced techniques to clear clogs safely and effectively without damaging your plumbing system.";
+            } 
+            else if (lowerMessage.includes('water heater') || lowerMessage.includes('hot water')) {
+                response = "We offer comprehensive water heater services including installation, repair, and maintenance. We work with all major brands and provide efficient solutions.";
+            } 
+            else if (lowerMessage.includes('sewer') || lowerMessage.includes('septic')) {
+                response = "We provide professional sewer line restoration services including camera inspections, hydro jetting, and complete replacements when needed.";
+            } 
+            else if (lowerMessage.includes('freeze') || lowerMessage.includes('frozen') || lowerMessage.includes('thaw')) {
+                response = "We offer pipe thawing services to prevent damage from frozen pipes. Our technicians use safe and effective methods to thaw frozen water, sewer, and septic pipes.";
+            } 
+            else if (lowerMessage.includes('quote') || lowerMessage.includes('estimate')) {
+                response = "You can get a free quote by calling (551) 303-6600 or by filling out our online quote form. We'll provide you with a detailed estimate for your specific needs.";
+            } 
+            else if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
+                response = "You're welcome! Is there anything else I can help you with regarding our plumbing services?";
+            } 
+            else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                response = "Hello! How can I assist you with your plumbing needs today?";
+            } 
+            else if (lowerMessage.includes('goodbye') || lowerMessage.includes('bye')) {
+                response = "Thank you for contacting West New York Plumbing. Have a great day, and feel free to reach out if you need any plumbing assistance in the future!";
+            } 
+            else if (lowerMessage.includes('contact') || lowerMessage.includes('call') || lowerMessage.includes('phone')) {
+                response = "You can reach us at (551) 303-6600. Our team is available to take your call and assist you with any plumbing questions or emergencies.";
+            }
+            
+            return response;
+        }
+
+        function handleSendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatInput.value = '';
+                
+                // Simulate typing delay
+                setTimeout(() => {
+                    const botResponse = generateBotResponse(message);
+                    addMessage(botResponse, false);
+                }, 1000);
+            }
+        }
+
+        sendButton.addEventListener('click', handleSendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSendMessage();
+            }
+        });
+
+        // Form submission
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const serviceType = formData.get('service');
+            const serviceNames = {
+                'pipe-drain': 'Pipe and Drain Services',
+                'toilet': 'Toilet Clog Removal',
+                'drain-congestion': 'Drain Pipe Congestion',
+                'sewer': 'Sewer Line Restoration',
+                'water-heater': 'Water Heater Services',
+                'water-line': 'Water Line Repair',
+                'water-main': 'Water Main Installation',
+                'pipe-thawing': 'Pipe Thawing',
+                'other': 'Other Services'
+            };
+            
+            alert(`Thank you for your request! We'll contact you soon to discuss your ${serviceNames[serviceType]} needs.`);
+            e.target.reset();
+        });
+
+        // Initialize stars on page load
+        generateStars();
+    </script>
+</body>
+</html>
